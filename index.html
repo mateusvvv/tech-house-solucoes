@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TECHHOUSE Soluções | Manutenção Especializada</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Biblioteca para geração de PDF -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <header>
+        <nav class="container">
+            <div class="logo">TECHHOUSE <span>Soluções</span></div>
+            <div class="menu-container">
+                <button type="button" id="menuBtn" class="btn-menu" aria-expanded="false" aria-controls="navLinks">
+                    <i class="fas fa-bars"></i> 
+                    <span>MENU</span>
+                </button>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home">Início</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#galeria">Portfólio</a></li>
+                    <li><a href="#sistema">Gerar OS</a></li>
+                    <li><a href="javascript:void(0)" onclick="abrirAdmin()" class="btn-admin-link">Admin</a></li>
+                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="home" class="hero">
+            <div class="container hero-content">
+                <h1>Excelência em Manutenção Geral</h1>
+                <p>Soluções técnicas inteligentes para sua residência ou empresa com a confiança que você merece.</p>
+                <div class="hero-actions">
+                    <a href="#sistema" class="btn-primary">Criar Ordem de Serviço</a>
+                    <a href="#servicos" class="btn-secondary">Nossos Serviços</a>
+                </div>
+            </div>
+        </section>
+
+        <section id="servicos" class="container section">
+            <h2 class="section-title">Especialidades</h2>
+            <div class="grid-cards">
+                <div class="card">
+                    <i class="fas fa-bolt"></i>
+                    <h3>Elétrica</h3>
+                    <p>Instalações, quadros de energia e manutenção preventiva.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-droplet"></i>
+                    <h3>Hidráulica</h3>
+                    <p>Reparos de vazamentos, instalações e limpeza de caixas d'água.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-hammer"></i>
+                    <h3>Reparos Gerais</h3>
+                    <p>Montagem de móveis, alvenaria e serviços de "marido de aluguel".</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="galeria" class="gallery-bg">
+            <div class="container section">
+                <h2 class="section-title">Serviços Realizados</h2>
+                <div class="gallery-grid">
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1621905251918-48416bd8575a?auto=format&fit=crop&w=400&q=80" alt="Elétrica"><div class="overlay"><span>Elétrica</span></div></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504148455328-c376907d081c?auto=format&fit=crop&w=400&q=80" alt="Reforma"><div class="overlay"><span>Reforma</span></div></div>
+                    <div class="gallery-item"><img src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=400&q=80" alt="Hidráulica"><div class="overlay"><span>Hidráulica</span></div></div>
+                </div>
+            </div>
+        </section>
+
+        <section id="sistema" class="container section">
+            <div class="os-box">
+                <div class="os-header">
+                    <h2>Gerador de Ordem de Serviço</h2>
+                    <p>Preencha os dados para gerar o documento profissional.</p>
+                </div>
+                <form id="osForm" class="os-form">
+                    <div class="input-group full">
+                        <label>Cliente</label>
+                        <input type="text" id="cliente" placeholder="Nome ou Empresa" required>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Data</label>
+                            <input type="date" id="data" required>
+                        </div>
+                        <div class="input-group">
+                            <label>Contato</label>
+                            <input type="text" id="contato" placeholder="(00) 00000-0000">
+                        </div>
+                    </div>
+                    <div class="input-group full">
+                        <label>Descrição Detalhada</label>
+                        <textarea id="descricao" rows="4" placeholder="Descreva o serviço realizado..."></textarea>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Peças/Materiais (R$)</label>
+                            <input type="number" id="vPecas" value="0.00" step="0.01">
+                        </div>
+                        <div class="input-group">
+                            <label>Mão de Obra (R$)</label>
+                            <input type="number" id="vMaoObra" value="0.00" step="0.01">
+                        </div>
+                    </div>
+                    <div class="os-total">
+                        Total: <span id="totalTxt">R$ 0,00</span>
+                    </div>
+                    <button type="button" onclick="gerarOS()" class="btn-submit">Gerar OS em PDF</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- Seção de Login Admin -->
+        <section id="admin-login" class="container section" style="display: none;">
+            <div class="os-box login-box">
+                <div class="os-header">
+                    <h2>Acesso Restrito</h2>
+                    <p>Entre com suas credenciais para gerenciar as OS.</p>
+                </div>
+                <div class="os-form">
+                    <div class="input-group full">
+                        <label>E-mail</label>
+                        <input type="email" id="adminEmail" placeholder="admin@techhouse.com">
+                    </div>
+                    <div class="input-group full">
+                        <label>Senha</label>
+                        <input type="password" id="adminSenha" placeholder="••••••••">
+                    </div>
+                    <button type="button" onclick="loginAdmin()" class="btn-submit">Entrar</button>
+                    <button type="button" onclick="fecharAdmin()" class="btn-secondary" style="margin-top: 10px; width: 100%;">Cancelar</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Painel Admin (Dashboard) -->
+        <section id="admin-dashboard" class="container section" style="display: none;">
+            <div class="admin-panel">
+                <div class="admin-topbar">
+                    <div>
+                        <h2>Painel Administrativo</h2>
+                        <p>Gere ordens de serviço e acompanhe o histórico.</p>
+                    </div>
+                    <button type="button" onclick="logoutAdmin()" class="btn-outline">Sair</button>
+                </div>
+
+                <div class="admin-grid">
+                    <div class="os-box admin-card">
+                        <div class="os-header">
+                            <h3>Nova Ordem de Serviço</h3>
+                            <p>Adicione os itens, valores e gere o PDF completo.</p>
+                        </div>
+                        <form id="adminOsForm" class="os-form">
+                            <div class="input-group full">
+                                <label>Cliente</label>
+                                <input type="text" id="adminClienteOs" placeholder="Nome ou Empresa" required>
+                            </div>
+                            <div class="input-row">
+                                <div class="input-group">
+                                    <label>Data</label>
+                                    <input type="date" id="adminDataOs" required>
+                                </div>
+                                <div class="input-group">
+                                    <label>Contato</label>
+                                    <input type="text" id="adminContatoOs" placeholder="(00) 00000-0000">
+                                </div>
+                            </div>
+                            <div class="input-group full">
+                                <label>Descrição Detalhada</label>
+                                <textarea id="adminDescricaoOs" rows="4" placeholder="Descreva o serviço realizado..."></textarea>
+                            </div>
+
+                            <div class="items-header">
+                                <h4>Itens e valores</h4>
+                                <button type="button" onclick="adicionarItemAdmin()" class="btn-small">
+                                    <i class="fas fa-plus"></i>
+                                    Adicionar item
+                                </button>
+                            </div>
+                            <div id="adminItens" class="items-list"></div>
+
+                            <div class="os-total">
+                                Total: <span id="adminTotalTxt">R$ 0,00</span>
+                            </div>
+                            <button type="button" onclick="gerarOSAdmin()" class="btn-submit">Gerar OS em PDF</button>
+                        </form>
+                    </div>
+
+                    <div class="os-box admin-card">
+                        <div class="os-header">
+                            <h3>Histórico de OS</h3>
+                            <p>Ordens salvas no Firebase.</p>
+                        </div>
+                        <div id="listaOS" class="admin-list">
+                            <!-- As OS serão inseridas aqui via JS -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2023 TECHHOUSE Soluções - Qualidade Técnica em cada detalhe.</p>
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
